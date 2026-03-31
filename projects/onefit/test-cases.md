@@ -86,6 +86,5 @@
 
 ## 3. 補足
 
-- backend は route / controller / service / repository / domain / app 基盤までテストしている
-- frontend は現在、ロジック層を中心にテストしている
-- frontend の画面描画テストや E2E テストは未実装
+* backend は route / controller / service / repository / domain / app 基盤までテストしている
+* frontend は現在、ロジック層を中心にテストしている
