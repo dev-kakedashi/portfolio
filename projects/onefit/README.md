@@ -93,6 +93,10 @@ OneFitは、日々の「食事・運動・身体情報」を一元管理し、
 * [エラー仕様](./errors.md)
 * [テスト方針](./testing.md)
 
+### リリース履歴
+
+* [リリース履歴](././releases/CHANGELOG.md)
+
 ---
 
 ## 🔗 Repository
