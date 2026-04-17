@@ -16,6 +16,8 @@
 | profile | PROF |
 | meal | MEAL |
 | workout | WORK |
+| water | WATR |
+| body-make | BDMK |
 | common | COMM |
 
 ### レイヤコード
@@ -35,8 +37,11 @@
 | メソッド | API | コード | メッセージ | HTTP | 条件 | 備考 |
 |----------|-----|--------|------------|------|------|------|
 | GET | /dashboard/daily-summary | DASH-A-0001 | INVALID_DATE | 422 | date形式不正 | API入力チェック |
+| GET | /dashboard/monthly-markers | DASH-A-0001 | INVALID_DATE | 422 | month形式不正 | API入力チェック |
 | GET | /dashboard/daily-summary | DASH-S-0001 | SUMMARY_FETCH_FAILED | 500 | 集計失敗 | service例外 |
+| GET | /dashboard/monthly-markers | DASH-S-0001 | SUMMARY_FETCH_FAILED | 500 | 集計失敗 | service例外 |
 | GET | /dashboard/daily-summary | DASH-R-0001 | DB_ERROR | 500 | DB取得失敗 | repository例外 |
+| GET | /dashboard/monthly-markers | DASH-R-0001 | DB_ERROR | 500 | DB取得失敗 | repository例外 |
 
 ---
 
@@ -51,6 +56,7 @@
 | PUT | /profile | PROF-V-0003 | INVALID_AGE | 422 | age <= 0 | validation |
 | PUT | /profile | PROF-V-0004 | INVALID_GENDER | 422 | 列挙値不正 | validation |
 | PUT | /profile | PROF-V-0005 | INVALID_ACTIVITY_LEVEL | 422 | 列挙値不正 | validation |
+| PUT | /profile | PROF-V-0006 | INVALID_DAILY_WATER_GOAL | 422 | daily_water_goal_ml <= 0 | validation |
 | PUT | /profile | PROF-S-0002 | PROFILE_SAVE_FAILED | 500 | 保存失敗 | service例外 |
 | PUT | /profile | PROF-R-0002 | DB_ERROR | 500 | DB保存失敗 | repository例外 |
 
@@ -105,6 +111,49 @@
 | DELETE | /workout-logs/{workout_id} | WORK-S-0005 | WORKOUT_NOT_FOUND | 404 | 対象なし | not found |
 | DELETE | /workout-logs/{workout_id} | WORK-S-0006 | WORKOUT_DELETE_FAILED | 500 | 削除失敗 | service例外 |
 | DELETE | /workout-logs/{workout_id} | WORK-R-0004 | DB_ERROR | 500 | DB削除失敗 | repository例外 |
+
+---
+
+### 水分
+
+| メソッド | API | コード | メッセージ | HTTP | 条件 | 備考 |
+|----------|-----|--------|------------|------|------|------|
+| GET | /water-logs | WATR-A-0001 | INVALID_DATE | 422 | date形式不正 | API入力チェック |
+| GET | /water-logs | WATR-S-0001 | WATER_LOG_FETCH_FAILED | 500 | 取得失敗 | service例外 |
+| GET | /water-logs | WATR-R-0001 | DB_ERROR | 500 | DB取得失敗 | repository例外 |
+| POST | /water-logs | WATR-V-0001 | INVALID_AMOUNT_ML | 422 | amount_ml <= 0 | validation |
+| POST | /water-logs | WATR-V-0002 | INVALID_DRANK_AT | 422 | 不正 | validation |
+| POST | /water-logs | WATR-S-0002 | WATER_LOG_SAVE_FAILED | 500 | 保存失敗 | service例外 |
+| POST | /water-logs | WATR-R-0002 | DB_ERROR | 500 | DB保存失敗 | repository例外 |
+| PUT | /water-logs/{water_log_id} | WATR-A-0002 | INVALID_ID | 422 | <= 0 | Path validation |
+| PUT | /water-logs/{water_log_id} | WATR-S-0003 | WATER_LOG_NOT_FOUND | 404 | 対象なし | not found |
+| PUT | /water-logs/{water_log_id} | WATR-V-0003 | INVALID_AMOUNT_ML | 422 | amount_ml <= 0 | validation |
+| PUT | /water-logs/{water_log_id} | WATR-V-0004 | INVALID_DRANK_AT | 422 | 不正 | validation |
+| PUT | /water-logs/{water_log_id} | WATR-S-0004 | WATER_LOG_UPDATE_FAILED | 500 | 更新失敗 | service例外 |
+| PUT | /water-logs/{water_log_id} | WATR-R-0003 | DB_ERROR | 500 | DB更新失敗 | repository例外 |
+| DELETE | /water-logs/{water_log_id} | WATR-A-0003 | INVALID_ID | 422 | <= 0 | Path validation |
+| DELETE | /water-logs/{water_log_id} | WATR-S-0005 | WATER_LOG_NOT_FOUND | 404 | 対象なし | not found |
+| DELETE | /water-logs/{water_log_id} | WATR-S-0006 | WATER_LOG_DELETE_FAILED | 500 | 削除失敗 | service例外 |
+| DELETE | /water-logs/{water_log_id} | WATR-R-0004 | DB_ERROR | 500 | DB削除失敗 | repository例外 |
+
+---
+
+### ボディメイク計画
+
+| メソッド | API | コード | メッセージ | HTTP | 条件 | 備考 |
+|----------|-----|--------|------------|------|------|------|
+| GET | /body-make-plans/latest | BDMK-S-0002 | BODY_MAKE_PLAN_FETCH_FAILED | 500 | 取得失敗 | service例外 |
+| GET | /body-make-plans/latest | BDMK-R-0001 | DB_ERROR | 500 | DB取得失敗 | repository例外 |
+| GET | /body-make-plans | BDMK-S-0002 | BODY_MAKE_PLAN_FETCH_FAILED | 500 | 取得失敗 | service例外 |
+| GET | /body-make-plans | BDMK-R-0001 | DB_ERROR | 500 | DB取得失敗 | repository例外 |
+| PUT | /body-make-plans | BDMK-S-0001 | PROFILE_REQUIRED | 422 | プロフィール未登録 | service層の業務チェック |
+| PUT | /body-make-plans | BDMK-V-0004 | INVALID_GOAL_COURSE | 422 | 列挙値不正 | validation |
+| PUT | /body-make-plans | BDMK-V-0001 | INVALID_EFFECTIVE_FROM | 422 | date形式不正 | validation |
+| PUT | /body-make-plans | BDMK-V-0003 | INVALID_TARGET_WEIGHT_KG | 422 | maintenance 時は 0 のみ、それ以外は 0 より大きい値 | validation |
+| PUT | /body-make-plans | BDMK-V-0002 | INVALID_DURATION_DAYS | 422 | maintenance 時は 0 のみ、それ以外は 0 より大きい値 | validation |
+| PUT | /body-make-plans | BDMK-V-0005 | TARGET_CALORIES_TOO_LOW | 422 | diet 時に目標カロリーが基礎代謝未満 | validation |
+| PUT | /body-make-plans | BDMK-S-0003 | BODY_MAKE_PLAN_SAVE_FAILED | 500 | 保存失敗 | service例外 |
+| PUT | /body-make-plans | BDMK-R-0002 | DB_ERROR | 500 | DB保存失敗 | repository例外 |
 
 ---
 
